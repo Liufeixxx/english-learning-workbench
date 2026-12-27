@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fc" />
+  <meta name="description" content="英语学习：新概念英语第一册 144 课 + 第二册 96 课，词汇、课文、语法、习题与英式发音" />
+  <title>英语学习 · 新概念 1 / 2 学习工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b7cfa'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 启动遮罩：云端数据加载完成前显示 -->
+  <div id="boot" class="boot">
+    <div class="boot-card">
+      <div class="boot-logo">abc</div>
+      <div class="boot-title">英语学习台</div>
+      <div class="boot-sub" id="bootSub">正在打开你的学习空间…</div>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- 左侧导航：桌面完整 / 平板图标 / 手机隐藏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">abc</div>
+        <div class="brand-text">
+          <strong id="brandName">我的英语</strong>
+          <span>每天进步一点点</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group-title">学习</div>
+        <nav class="nav" id="nav"></nav>
+        <div class="nav-group-title">分类</div>
+        <nav class="nav nav-cats" id="navCats"></nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sync-line"><span class="sync-dot" id="syncDot"></span><span id="syncText">已同步到云端</span></div>
+        <div class="sidebar-tip">标记掌握后会自动进入复习计划</div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单">☰</button>
+        <div class="topbar-title">
+          <div class="title-line"><h1>英语学习</h1><span class="page-badge" id="pageTitle">今日单词</span></div>
+          <p id="pageSub">今天也要加油呀</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pill-soft" id="datePill"></span>
+          <button class="btn btn-soft btn-sm" id="quickSearchBtn" type="button">🔍 搜索</button>
+          <button class="btn btn-soft btn-sm" id="quickShadowBtn" type="button">🗣 陪练</button>
+          <button class="btn btn-primary btn-sm" id="quickAddBtn" type="button">＋ 记一条</button>
+        </div>
+      </header>
+
+      <!-- 顶部横向标签栏：今日单词 / 课文阅读（对应参考图规范） -->
+      <div class="top-tabs" id="topTabs"></div>
+
+      <div class="content" id="content"></div>
+    </main>
+
+    <!-- 手机底部标签栏 -->
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+
+  <!-- 弹层 / 提示容器 -->
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <!-- 云端 SDK（单页 HTML 使用 CDN 形式） -->
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <!-- 云端公开配置：本地文件、不入库；公开仓库请复制 config.example.js 为 config.js 并填入自己的值 -->
+  <script src="config.js"></script>
+  <script>
+    // 未配置云端时给出明确提示，避免用户误以为同步失败（离线功能仍可正常使用）
+    setTimeout(function () {
+      var c = window.__WB_PUBLIC_CONFIG__;
+      if (!c || !c.publishableKey || /YOUR_/.test(String(c.publishableKey))) {
+        window.__WB_CONFIG_MISSING__ = true;
+        var s = document.getElementById('syncText');
+        if (s) s.textContent = '离线模式 · 请按 README 配置 config.js';
+      }
+    }, 1800);
+  </script>
+  <script src="lessons.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="coach.js"></script>
+  <script src="kb.js"></script>
+  <script src="para.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

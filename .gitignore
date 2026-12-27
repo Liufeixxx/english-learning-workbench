@@ -1,0 +1,14 @@
+# 本地云端公开配置（含绑定具体应用空间的 publishableKey，禁止入库）
+config.js
+
+# WorkBuddy 项目数据与应用卡配置（非源码）
+.workbuddy/
+*.genie
+
+# 个人学习数据备份与临时文件
+*.json.bak
+exports/
+*.log
+.DS_Store
+__pycache__/
+node_modules/
